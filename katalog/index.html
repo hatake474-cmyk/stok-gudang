@@ -92,7 +92,7 @@
     box-shadow:var(--shadow);text-align:left;padding:0;display:flex;flex-direction:column;width:100%;
   }
   .card:active{transform:scale(.99)}
-  .ph{position:relative;aspect-ratio:4/3;background:var(--surface2);overflow:hidden}
+  .ph{position:relative;aspect-ratio:3/4;background:var(--surface2);overflow:hidden}
   .ph img{width:100%;height:100%;object-fit:cover;display:block}
   .badge{
     position:absolute;top:10px;left:10px;padding:5px 11px;border-radius:999px;
@@ -236,8 +236,8 @@
     });
   }
   /* lh3 serves the resized photo directly (no redirect hop like
-     drive.google.com/thumbnail) and can crop to the card's 4:3 box,
-     so portrait photos don't ship pixels the card never shows. */
+     drive.google.com/thumbnail) and can crop to the card's 3:4 portrait box,
+     so tall sofa photos show whole instead of being cut off top and bottom. */
   function imgUrl(id, w){ return "https://lh3.googleusercontent.com/d/" + id + "=w" + w; }
   function imgCrop(id, w, h){
     return "https://lh3.googleusercontent.com/d/" + id + "=w" + w + "-h" + h + "-c";
@@ -352,8 +352,8 @@
     return '<button type="button" class="card" data-idx="' + idx + '" aria-label="' + esc(it.name) + '">' +
       '<span class="ph"><img ' + (idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"') +
         ' decoding="async" referrerpolicy="no-referrer" alt="Foto ' + esc(it.name) +
-        '" src="' + imgCrop(it.ids[0], 340, 255) + '"' +
-        ' srcset="' + imgCrop(it.ids[0], 340, 255) + ' 340w,' + imgCrop(it.ids[0], 480, 360) + ' 480w"' +
+        '" src="' + imgCrop(it.ids[0], 360, 480) + '"' +
+        ' srcset="' + imgCrop(it.ids[0], 270, 360) + ' 270w,' + imgCrop(it.ids[0], 360, 480) + ' 360w"' +
         ' sizes="(min-width:960px) 272px,(min-width:640px) 33vw,50vw"' +
         ' onerror="__imgFb(this,\'' + it.ids[0] + '\',400)">' +
         '<span class="badge' + (low ? " low" : "") + '">' + (low ? "Sisa 1" : "Stok " + it.stock) + "</span>" +
